@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura Gramatical: Sustantivos y Adjetivos</title>
+    <!-- Tailwind CSS para diseño moderno y adaptable -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Chewy y Fredoka (estilo caricatura muy animado) y Comic Neue -->
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Comic+Neue:wght@700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Librería de confeti para celebraciones -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Comic Neue', 'Fredoka', cursive, sans-serif;
+            background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 25%, #A1C4FD 65%, #C2E9FB 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        h1, h2, h3, .font-playful, button {
+            font-family: 'Chewy', 'Fredoka', cursive;
+            letter-spacing: 0.03em;
+        }
+        /* Nubes y estrellas de caricatura flotando en el fondo */
+        .cartoon-bg-float {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(4deg); }
+        }
+        /* Animaciones lúdicas personalizadas */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: float 2.6s ease-in-out infinite;
+        }
+        @keyframes bounceCartoon {
+            0%, 100% { transform: scale(1, 1) translateY(0); }
+            30% { transform: scale(1.08, 0.92) translateY(3px); }
+            60% { transform: scale(0.95, 1.06) translateY(-10px); }
+        }
+        .animate-cartoon-bounce {
+            animation: bounceCartoon 1.8s ease-in-out infinite;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.85) rotate(-1deg); opacity: 0; }
+            70% { transform: scale(1.03) rotate(1deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .pop-in {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+        @keyframes pulseFast {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .animate-pulse-fast {
+            animation: pulseFast 0.5s ease-in-out infinite;
+        }
+        /* Bordes estilo cómic / caricatura */
+        .comic-card {
+            border: 4px solid #312e81;
+            box-shadow: 0 10px 0 #312e81, 0 18px 25px rgba(0, 0, 0, 0.2);
+        }
+        /* Estilos de botones 3D estilo caricatura */
+        .btn-3d {
+            border: 3px solid rgba(30, 27, 75, 0.25);
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 rgba(30, 27, 75, 0.25);
+        }
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.01);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(30, 27, 75, 0.25);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6">
+
+    <!-- Decoraciones de Dibujos Animados en el Fondo -->
+    <div class="cartoon-bg-float top-4 left-4 text-5xl sm:text-6xl opacity-80 select-none" style="animation-delay: 0s;">☁️</div>
+    <div class="cartoon-bg-float top-12 right-6 text-4xl sm:text-5xl opacity-80 select-none" style="animation-delay: 1.5s;">🌈</div>
+    <div class="cartoon-bg-float bottom-6 left-8 text-4xl sm:text-5xl opacity-80 select-none" style="animation-delay: 2.2s;">✏️</div>
+    <div class="cartoon-bg-float bottom-8 right-6 text-5xl sm:text-6xl opacity-80 select-none" style="animation-delay: 0.8s;">🎈</div>
+
+    <!-- Contenedor Principal de la Aplicación -->
+    <main class="relative z-10 w-full max-w-3xl bg-white/95 backdrop-blur-md rounded-3xl comic-card overflow-hidden transition-all duration-300">
+        
+        <!-- Encabezado Superior (Visible durante los ejercicios) -->
+        <header id="game-header" class="hidden bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white p-4 sm:px-8 sm:py-5 border-b-4 border-indigo-950">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <!-- Mini Mascota Cartoon en el Header: Luna -->
+                    <div class="w-11 h-11 bg-pink-300 rounded-full border-2 border-indigo-950 flex items-center justify-center shadow-md animate-float">
+                        <svg viewBox="0 0 100 100" class="w-9 h-9">
+                            <circle cx="20" cy="40" r="14" fill="#9333EA" stroke="#1E1B4B" stroke-width="4"/>
+                            <circle cx="80" cy="40" r="14" fill="#9333EA" stroke="#1E1B4B" stroke-width="4"/>
+                            <circle cx="50" cy="54" r="34" fill="#FDE68A" stroke="#1E1B4B" stroke-width="4"/>
+                            <path d="M18 46 Q50 16 82 46 Q65 36 50 44 Q35 36 18 46 Z" fill="#9333EA" stroke="#1E1B4B" stroke-width="4"/>
+                            <circle cx="38" cy="54" r="4.5" fill="#1E1B4B"/>
+                            <circle cx="62" cy="54" r="4.5" fill="#1E1B4B"/>
+                            <circle cx="39.5" cy="52.5" r="1.5" fill="#FFF"/>
+                            <circle cx="63.5" cy="52.5" r="1.5" fill="#FFF"/>
+                            <path d="M40 66 Q50 77 60 66" fill="none" stroke="#EC4899" stroke-width="4.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-pink-200 font-bold">Explorador/a</p>
+                        <h2 id="header-student-name" class="font-playful text-xl sm:text-2xl leading-tight">Estudiante</h2>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Indicador Numérico del Cronómetro -->
+                    <div id="timer-badge" class="flex items-center gap-1.5 bg-emerald-500 text-white px-3.5 py-1.5 rounded-full border-2 border-indigo-950 shadow-md transition-colors">
+                        <span class="text-base sm:text-lg">⏱️</span>
+                        <span class="font-playful text-xl sm:text-2xl"><span id="timer-seconds">10</span>s</span>
+                    </div>
+
+                    <!-- Botón Repetir Voz -->
+                    <button id="repeat-voice-btn" type="button" title="Escuchar pregunta de nuevo" class="bg-white/25 hover:bg-white/40 text-white w-10 h-10 rounded-full border-2 border-indigo-950 flex items-center justify-center text-lg shadow-md transition-colors cursor-pointer">
+                        🗣️
+                    </button>
+
+                    <!-- Botón Silenciar / Activar Voz y Sonido -->
+                    <button id="mute-toggle-btn" type="button" title="Activar o desactivar voz y sonidos" class="bg-white/25 hover:bg-white/40 text-white w-10 h-10 rounded-full border-2 border-indigo-950 flex items-center justify-center text-lg shadow-md transition-colors cursor-pointer">
+                        🔊
+                    </button>
+
+                    <!-- Contador de Estrellas -->
+                    <div class="flex items-center gap-1.5 bg-white/25 px-3.5 py-1.5 rounded-full border-2 border-indigo-950 shadow-md">
+                        <span class="text-lg sm:text-xl">⭐</span>
+                        <span class="font-playful text-xl sm:text-2xl"><span id="score-display">0</span> / 5</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra Visual del Cronómetro (10s) -->
+            <div class="w-full bg-indigo-950/50 rounded-full h-3 overflow-hidden mb-2.5 p-0.5 border border-indigo-950">
+                <div id="timer-bar" class="bg-emerald-400 h-full rounded-full transition-all duration-300" style="width: 100%;"></div>
+            </div>
+
+            <!-- Barra de Progreso de Retos -->
+            <div class="w-full bg-indigo-950/40 rounded-full h-3.5 overflow-hidden p-0.5 border border-indigo-950">
+                <div id="progress-bar" class="bg-gradient-to-r from-yellow-300 to-amber-400 h-full rounded-full transition-all duration-500" style="width: 20%;"></div>
+            </div>
+            <div class="flex justify-between text-xs sm:text-sm font-bold text-amber-100 mt-1.5">
+                <span id="level-badge">Reto 1 de 5</span>
+                <span id="difficulty-label">Nivel: Muy Sencillo 🌱</span>
+            </div>
+        </header>
+
+        <!-- PANTALLA 1: BIENVENIDA -->
+        <section id="welcome-screen" class="p-6 sm:p-10 text-center pop-in">
+            <div class="inline-block bg-amber-200 text-amber-950 font-bold px-4 py-1.5 rounded-full text-sm sm:text-base mb-4 border-2 border-indigo-950 shadow-sm">
+                📚 Comunicación • 5.º Grado de Primaria
+            </div>
+            
+            <!-- Dibujo Animado SVG: Luna la Exploradora -->
+            <div class="flex justify-center items-center gap-3 mb-3 select-none">
+                <svg viewBox="0 0 160 150" class="w-32 h-32 sm:w-40 sm:h-40 animate-cartoon-bounce drop-shadow-md">
+                    <circle cx="34" cy="62" r="22" fill="#9333EA" stroke="#312E81" stroke-width="5"/>
+                    <circle cx="126" cy="62" r="22" fill="#9333EA" stroke="#312E81" stroke-width="5"/>
+                    <circle cx="48" cy="48" r="7" fill="#EC4899" stroke="#312E81" stroke-width="3"/>
+                    <circle cx="112" cy="48" r="7" fill="#EC4899" stroke="#312E81" stroke-width="3"/>
+                    <circle cx="80" cy="80" r="42" fill="#FDE68A" stroke="#312E81" stroke-width="5"/>
+                    <path d="M38 72 C38 34, 122 34, 122 72 C106 54, 92 64, 80 54 C68 64, 54 54, 38 72 Z" fill="#9333EA" stroke="#312E81" stroke-width="5"/>
+                    <ellipse cx="55" cy="90" rx="7.5" ry="4.5" fill="#F472B6" opacity="0.85"/>
+                    <ellipse cx="105" cy="90" rx="7.5" ry="4.5" fill="#F472B6" opacity="0.85"/>
+                    <circle cx="64" cy="76" r="8.5" fill="#FFFFFF" stroke="#312E81" stroke-width="3"/>
+                    <circle cx="96" cy="76" r="8.5" fill="#FFFFFF" stroke="#312E81" stroke-width="3"/>
+                    <circle cx="66" cy="76" r="4.8" fill="#1E1B4B"/>
+                    <circle cx="98" cy="76" r="4.8" fill="#1E1B4B"/>
+                    <circle cx="67.5" cy="74" r="2" fill="#FFFFFF"/>
+                    <circle cx="99.5" cy="74" r="2" fill="#FFFFFF"/>
+                    <path d="M66 96 Q80 114 94 96 Z" fill="#EC4899" stroke="#312E81" stroke-width="3.5" stroke-linejoin="round"/>
+                    <ellipse cx="80" cy="34" rx="44" ry="10" fill="#EC4899" stroke="#312E81" stroke-width="4"/>
+                    <path d="M52 34 Q80 8 108 34 Z" fill="#F472B6" stroke="#312E81" stroke-width="4"/>
+                </svg>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 mb-3 leading-tight drop-shadow-sm">
+                ¡Aventura Gramatical!
+            </h1>
+            
+            <p class="text-gray-700 text-base sm:text-xl max-w-xl mx-auto mb-6 leading-relaxed font-bold">
+                ¡Hola! Soy <span class="text-pink-600">Luna la Exploradora</span>. Te acompañaré con mi voz en el mágico mundo de los <span class="text-indigo-600 underline decoration-wavy">sustantivos</span> y los <span class="text-pink-600 underline decoration-wavy">adjetivos</span>. ¡Supera los <strong>5 retos</strong> antes de que acabe el tiempo!
+            </p>
+
+            <!-- Botón para escuchar la bienvenida hablada -->
+            <button id="welcome-voice-btn" type="button" class="mb-5 bg-pink-400 hover:bg-pink-500 text-white text-base sm:text-lg px-5 py-2 rounded-full btn-3d inline-flex items-center gap-2 cursor-pointer">
+                <span>🔊</span>
+                <span>Escuchar Saludo de Luna</span>
+            </button>
+
+            <!-- Caja de ingreso de nombre -->
+            <div class="max-w-md mx-auto bg-gradient-to-b from-indigo-100 to-purple-100 p-5 sm:p-6 rounded-3xl border-3 border-indigo-950 shadow-inner">
+                <label for="student-name-input" class="block text-indigo-950 font-playful text-xl sm:text-2xl mb-2">
+                    ¿Cómo te llamas, valiente explorador/a?
+                </label>
+                <input 
+                    type="text" 
+                    id="student-name-input" 
+                    placeholder="Escribe tu nombre aquí..." 
+                    maxlength="25"
+                    class="w-full px-4 py-3.5 rounded-2xl border-3 border-indigo-950 focus:border-pink-500 focus:outline-none text-center text-xl font-bold text-gray-800 bg-white shadow-sm transition-colors"
+                >
+                <!-- Mensaje de validación personalizado (sin usar alert) -->
+                <p id="name-error-msg" class="hidden text-rose-700 font-bold text-base mt-2 bg-rose-100 py-1.5 px-3 rounded-xl border-2 border-rose-400">
+                    ⚠️ ¡Por favor escribe tu nombre para iniciar la aventura!
+                </p>
+
+                <button 
+                    id="start-btn"
+                    class="mt-4 w-full bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-indigo-950 font-playful text-2xl py-3.5 px-6 rounded-2xl btn-3d cursor-pointer flex items-center justify-center gap-2"
+                >
+                    <span>¡Comenzar Aventura!</span>
+                    <span>🚀</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- PANTALLA 2: ÁREA DE EJERCICIOS -->
+        <section id="quiz-screen" class="hidden p-5 sm:p-8">
+            <!-- Mascota Guía + Consigna del Ejercicio -->
+            <div class="mb-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 bg-sky-100/90 border-3 border-indigo-950 p-4 rounded-3xl shadow-sm">
+                <!-- Dibujo Animado de Lápiz Parlante -->
+                <div class="shrink-0 animate-float">
+                    <svg viewBox="0 0 100 110" class="w-16 h-16 sm:w-20 sm:h-20">
+                        <rect x="32" y="22" width="36" height="58" rx="6" fill="#FBBF24" stroke="#312E81" stroke-width="4"/>
+                        <rect x="32" y="12" width="36" height="14" rx="5" fill="#F472B6" stroke="#312E81" stroke-width="4"/>
+                        <polygon points="32,80 68,80 50,104" fill="#FDE68A" stroke="#312E81" stroke-width="4"/>
+                        <polygon points="44,96 56,96 50,104" fill="#312E81"/>
+                        <!-- Ojitos animados -->
+                        <circle cx="43" cy="46" r="5" fill="#FFF" stroke="#312E81" stroke-width="2.5"/>
+                        <circle cx="57" cy="46" r="5" fill="#FFF" stroke="#312E81" stroke-width="2.5"/>
+                        <circle cx="44" cy="46" r="2.5" fill="#1E1B4B"/>
+                        <circle cx="58" cy="46" r="2.5" fill="#1E1B4B"/>
+                        <path d="M43 58 Q50 66 57 58" fill="none" stroke="#312E81" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="flex-1 text-center sm:text-left">
+                    <div class="flex items-center justify-center sm:justify-start gap-2 mb-1">
+                        <span id="exercise-icon" class="text-2xl sm:text-3xl">🎯</span>
+                        <h3 id="exercise-title" class="text-2xl sm:text-3xl text-indigo-950">Título del ejercicio</h3>
+                    </div>
+                    <p id="exercise-instruction" class="text-gray-800 text-base sm:text-lg leading-snug font-bold">
+                        Instrucción aquí...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contenedor dinámico donde se renderiza cada tipo de ejercicio -->
+            <div id="exercise-content" class="mb-6">
+                <!-- Contenido inyectado por JavaScript -->
+            </div>
+
+            <!-- Caja de Retroalimentación Pedagógica -->
+            <div id="feedback-box" class="hidden rounded-3xl p-4 sm:p-5 mb-6 border-3 border-indigo-950 pop-in shadow-md">
+                <div class="flex items-start gap-3">
+                    <span id="feedback-emoji" class="text-4xl sm:text-5xl animate-cartoon-bounce">🎉</span>
+                    <div>
+                        <h4 id="feedback-title" class="font-playful text-xl sm:text-2xl mb-1">¡Excelente!</h4>
+                        <p id="feedback-text" class="text-base sm:text-lg leading-relaxed font-bold">Explicación pedagógica...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de Acción (Verificar / Siguiente) -->
+            <div class="flex justify-end">
+                <button 
+                    id="verify-btn"
+                    class="hidden w-full sm:w-auto bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-indigo-950 font-playful text-xl py-3 px-8 rounded-2xl btn-3d cursor-pointer"
+                >
+                    Comprobar Respuesta ✨
+                </button>
+
+                <button 
+                    id="next-btn"
+                    class="hidden w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-playful text-xl py-3 px-8 rounded-2xl btn-3d cursor-pointer flex items-center justify-center gap-2"
+                >
+                    <span id="next-btn-text">Siguiente Reto</span>
+                    <span>➡️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- PANTALLA 3: RESULTADOS FINALES -->
+        <section id="results-screen" class="hidden p-6 sm:p-10 text-center pop-in">
+            <!-- Dibujo Animado SVG: Trofeo Sonriente con Estrellas -->
+            <div class="flex justify-center mb-2">
+                <svg id="trophy-svg" viewBox="0 0 160 150" class="w-32 h-32 sm:w-36 sm:h-36 animate-cartoon-bounce drop-shadow-md">
+                    <!-- Asas -->
+                    <path d="M45 45 C15 45, 15 85, 50 85" fill="none" stroke="#F59E0B" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M115 45 C145 45, 145 85, 110 85" fill="none" stroke="#F59E0B" stroke-width="10" stroke-linecap="round"/>
+                    <!-- Copa -->
+                    <path d="M42 30 H118 L108 88 C104 105, 56 105, 52 88 Z" fill="#FBBF24" stroke="#312E81" stroke-width="5"/>
+                    <!-- Base -->
+                    <rect x="68" y="100" width="24" height="20" fill="#F59E0B" stroke="#312E81" stroke-width="4"/>
+                    <rect x="48" y="120" width="64" height="16" rx="6" fill="#78350F" stroke="#312E81" stroke-width="4"/>
+                    <!-- Carita feliz del trofeo -->
+                    <circle cx="68" cy="60" r="5" fill="#1E1B4B"/>
+                    <circle cx="92" cy="60" r="5" fill="#1E1B4B"/>
+                    <circle cx="69.5" cy="58.5" r="1.8" fill="#FFF"/>
+                    <circle cx="93.5" cy="58.5" r="1.8" fill="#FFF"/>
+                    <path d="M68 74 Q80 86 92 74" fill="none" stroke="#1E1B4B" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            
+            <h2 class="text-3xl sm:text-5xl text-indigo-950 mb-2">
+                ¡Felicidades, <span id="final-student-name" class="text-pink-600">Campeón/a</span>!
+            </h2>
+            
+            <p class="text-gray-700 text-lg sm:text-xl font-bold mb-6">Has completado los 5 retos de Comunicación.</p>
+
+            <!-- Tarjeta de Puntaje y Estrellas -->
+            <div class="max-w-md mx-auto bg-gradient-to-br from-amber-100 via-yellow-100 to-orange-100 border-3 border-indigo-950 rounded-3xl p-6 mb-6 shadow-lg">
+                <p class="text-sm uppercase tracking-wider font-extrabold text-amber-900 mb-2">Tu Puntuación Final</p>
+                
+                <!-- Estrellas visuales -->
+                <div id="final-stars-container" class="flex justify-center gap-2 text-4xl sm:text-5xl my-3">
+                    <!-- Estrellas generadas dinámicamente -->
+                </div>
+
+                <p class="font-playful text-3xl sm:text-4xl text-indigo-950 mt-2">
+                    <span id="final-score-number">5</span> de 5 Estrellas
+                </p>
+            </div>
+
+            <!-- Mensaje motivador según desempeño -->
+            <div id="final-motivation-box" class="max-w-lg mx-auto bg-indigo-100 border-3 border-indigo-950 rounded-2xl p-4 mb-8 text-indigo-950 font-bold text-base sm:text-lg">
+                Mensaje motivador...
+            </div>
+
+            <!-- Botón de Reinicio -->
+            <button 
+                id="restart-btn"
+                class="bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-600 hover:to-amber-600 text-white font-playful text-2xl py-4 px-8 rounded-2xl btn-3d cursor-pointer inline-flex items-center gap-2"
+            >
+                <span>🔄</span>
+                <span>¡Jugar de Nuevo!</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Lógica del Aplicativo Educativo -->
+    <script>
+        /**
+         * SINTETIZADOR DE VOZ EN ESPAÑOL (WEB SPEECH API)
+         */
+        const voiceNarrator = {
+            lastSpokenText: '',
+
+            stripHTML(html) {
+                const tmp = document.createElement('div');
+                tmp.innerHTML = html;
+                return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+            },
+
+            speak(htmlOrText) {
+                const cleanText = this.stripHTML(htmlOrText);
+                this.lastSpokenText = cleanText;
+
+                if (soundFX.isMuted || !('speechSynthesis' in window)) return;
+
+                try {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(cleanText);
+                    utterance.lang = 'es-ES';
+                    utterance.rate = 1.12;  // Ritmo más ágil, alegre y dinámico
+                    utterance.pitch = 1.42; // Tono más agudo, dulce y expresivo de chica
+
+                    const voices = window.speechSynthesis.getVoices();
+                    const femaleKeywords = ['female', 'mujer', 'sabina', 'paulina', 'monica', 'mónica', 'helena', 'laura', 'lucia', 'lucía', 'sofia', 'sofía', 'camila', 'paloma', 'elvira', 'dalia', 'google español'];
+                    const spanishVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('es'));
+
+                    const cheerfulFemaleVoice =
+                        spanishVoices.find((v) => femaleKeywords.some((kw) => v.name.toLowerCase().includes(kw))) ||
+                        spanishVoices.find((v) => v.lang.includes('es-MX') || v.lang.includes('es-PE') || v.lang.includes('es-US')) ||
+                        spanishVoices[0];
+
+                    if (cheerfulFemaleVoice) {
+                        utterance.voice = cheerfulFemaleVoice;
+                    }
+
+                    window.speechSynthesis.speak(utterance);
+                } catch (err) {
+                    console.warn('No se pudo reproducir la voz:', err);
+                }
+            },
+
+            stop() {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            },
+
+            repeat() {
+                if (this.lastSpokenText) {
+                    this.speak(this.lastSpokenText);
+                }
+            }
+        };
+
+        // Precargar voces del navegador cuando estén disponibles
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        /**
+         * SINTETIZADOR DE EFECTOS DE SONIDO (WEB AUDIO API)
+         */
+        const soundFX = {
+            ctx: null,
+            isMuted: false,
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+
+            toggleMute() {
+                this.isMuted = !this.isMuted;
+                if (this.isMuted) {
+                    voiceNarrator.stop();
+                }
+                return this.isMuted;
+            },
+
+            playTone(freq, type, duration, volume = 0.15, delay = 0) {
+                if (this.isMuted) return;
+                this.init();
+                const now = this.ctx.currentTime + delay;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(volume, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + duration);
+            },
+
+            playTick() {
+                this.playTone(750, 'sine', 0.06, 0.09);
+            },
+
+            playUrgentTick() {
+                this.playTone(1050, 'triangle', 0.12, 0.2);
+            },
+
+            playTimeUp() {
+                this.playTone(380, 'sawtooth', 0.25, 0.18, 0);
+                this.playTone(280, 'sawtooth', 0.45, 0.18, 0.22);
+            },
+
+            playCorrect() {
+                this.playTone(523.25, 'sine', 0.15, 0.2, 0);
+                this.playTone(659.25, 'sine', 0.15, 0.2, 0.12);
+                this.playTone(783.99, 'sine', 0.3, 0.22, 0.24);
+            },
+
+            playWrong() {
+                this.playTone(320, 'triangle', 0.2, 0.18, 0);
+                this.playTone(240, 'triangle', 0.35, 0.18, 0.18);
+            },
+
+            playVictory() {
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                const times = [0, 0.12, 0.24, 0.36, 0.55, 0.70];
+                const durations = [0.12, 0.12, 0.12, 0.18, 0.14, 0.45];
+                notes.forEach((n, i) => {
+                    this.playTone(n, 'triangle', durations[i], 0.22, times[i]);
+                });
+            }
+        };
+
+        /**
+         * ESTADO GLOBAL DE LA APLICACIÓN
+         */
+        const appState = {
+            studentName: '',
+            currentStep: 0,
+            score: 0,
+            answeredCurrent: false,
+            timeLeft: 10,
+            timerInterval: null,
+            ex2Assignments: {},
+            ex4Selections: { part1: null, part2: null },
+            ex5Selections: { nucleus: null, type: null, adjectives: [] }
+        };
+
+        /**
+         * BANCO DE 5 EJERCICIOS PROGRESIVOS (5.º GRADO DE PRIMARIA)
+         */
+        const exercisesData = [
+            {
+                level: 1,
+                difficulty: 'Nivel: Muy Sencillo 🌱',
+                icon: '🌟',
+                title: 'Reto 1: ¡Encuentra al Adjetivo!',
+                type: 'single-choice',
+                getInstruction: (name) => `¡Hola <strong>${name}</strong>! Observa estas cuatro palabras. Tres son <strong>sustantivos</strong> y solo una es un <strong>adjetivo</strong> que dice cómo es algo. ¿Cuál es?`,
+                options: [
+                    { text: '🐶 Perro', isCorrect: false },
+                    { text: '✨ Brillante', isCorrect: true },
+                    { text: '🎒 Mochila', isCorrect: false },
+                    { text: '🏫 Escuela', isCorrect: false }
+                ],
+                explanationCorrect: '¡Muy bien! Brillante es un adjetivo calificativo porque expresa una cualidad, como una estrella brillante.',
+                explanationWrong: 'La respuesta correcta era Brillante, ya que describe cómo es algo. Perro, mochila y escuela son sustantivos.'
+            },
+            {
+                level: 2,
+                difficulty: 'Nivel: Sencillo 🌿',
+                icon: '🧩',
+                title: 'Reto 2: Clasificador de Palabras',
+                type: 'classification',
+                getInstruction: (name) => `¡Buen trabajo, <strong>${name}</strong>! Clasifica cada palabra tocando si es un <strong>Sustantivo</strong> o un <strong>Adjetivo</strong>.`,
+                words: [
+                    { text: '🏔️ Montaña', category: 'sustantivo' },
+                    { text: '🏃 Veloz', category: 'adjetivo' },
+                    { text: '😊 Alegre', category: 'adjetivo' },
+                    { text: '📚 Cuaderno', category: 'sustantivo' }
+                ],
+                explanationCorrect: '¡Excelente clasificación! Montaña y Cuaderno nombran cosas, mientras que Veloz y Alegre indican cualidades.',
+                explanationWrong: 'Recuerda: Montaña y Cuaderno son sustantivos; Veloz y Alegre son adjetivos porque describen cualidades.'
+            },
+            {
+                level: 3,
+                difficulty: 'Nivel: Intermedio 🌳',
+                icon: '🕊️',
+                title: 'Reto 3: Detectives de Sustantivos',
+                type: 'sentence-choice',
+                getInstruction: (name) => `¡Vas genial, <strong>${name}</strong>! Lee la oración: Al atardecer, una hermosa bandada cruzó el cielo dorado. ¿Qué clase de sustantivo es la palabra bandada?`,
+                sentenceHTML: '«Al atardecer, una hermosa <span class="bg-amber-200 text-amber-950 font-extrabold px-2.5 py-0.5 rounded-lg border-2 border-amber-500">bandada</span> cruzó el cielo dorado.»',
+                question: '¿Qué clase de sustantivo es la palabra "bandada"?',
+                options: [
+                    { id: 'a', text: 'Sustantivo propio', isCorrect: false },
+                    { id: 'b', text: 'Sustantivo colectivo', isCorrect: true },
+                    { id: 'c', text: 'Adjetivo calificativo', isCorrect: false },
+                    { id: 'd', text: 'Sustantivo abstracto', isCorrect: false }
+                ],
+                explanationCorrect: '¡Exacto! Bandada es un sustantivo colectivo porque, estando en singular, nombra a un conjunto de aves.',
+                explanationWrong: 'La respuesta correcta es Sustantivo colectivo: aunque se escribe en singular, representa a un conjunto de aves.'
+            },
+            {
+                level: 4,
+                difficulty: 'Nivel: Intermedio-Alto 🔥',
+                icon: '⚖️',
+                title: 'Reto 4: Maestro de la Concordancia',
+                type: 'concordance',
+                getInstruction: (name) => `¡Atención, <strong>${name}</strong>! El adjetivo debe coincidir en género y número con el sustantivo. Elige el adjetivo correcto para cada oración.`,
+                part1: {
+                    prefix: 'Las estudiantes ',
+                    suffix: ' ganaron el concurso de ciencias.',
+                    options: ['creativo', 'creativas', 'creativos'],
+                    correct: 'creativas'
+                },
+                part2: {
+                    prefix: 'El bosque ',
+                    suffix: ' protege a cientos de animales.',
+                    options: ['amazónico', 'amazónica', 'amazónicos'],
+                    correct: 'amazónico'
+                },
+                explanationCorrect: '¡Impecable! Las estudiantes está en femenino plural, creativas, y El bosque está en masculino singular, amazónico.',
+                explanationWrong: 'Las respuestas correctas son creativas para estudiantes, y amazónico para bosque.'
+            },
+            {
+                level: 5,
+                difficulty: 'Nivel: Desafío Final 👑',
+                icon: '🏆',
+                title: 'Reto 5: Gran Desafío Gramatical',
+                type: 'integral-analysis',
+                getInstruction: (name) => `¡Último reto, <strong>${name}</strong>! Analiza la oración: El valiente ejército avanzó por las montañas nevadas.`,
+                sentenceHTML: '«El <strong class="text-indigo-700">valiente</strong> <strong class="text-pink-600">ejército</strong> avanzó por las <strong class="text-indigo-700">montañas</strong> <strong class="text-pink-600">nevadas</strong>.»',
+                step1Question: '1. ¿Cuál es el sustantivo núcleo del sujeto (quién realizó la acción)?',
+                step1Options: ['valiente', 'ejército', 'nevadas'],
+                step1Correct: 'ejército',
+                step2Question: '2. ¿Qué clase de sustantivo es "ejército"?',
+                step2Options: ['Propio', 'Colectivo', 'Abstracto'],
+                step2Correct: 'Colectivo',
+                step3Question: '3. Selecciona los DOS adjetivos calificativos que aparecen en la oración:',
+                step3Options: ['valiente', 'ejército', 'montañas', 'nevadas'],
+                step3Correct: ['valiente', 'nevadas'],
+                explanationCorrect: '¡Extraordinario! Ejército es el sustantivo colectivo núcleo del sujeto, y los dos adjetivos son valiente y nevadas.',
+                explanationWrong: 'En la oración, ejército es el sustantivo colectivo núcleo del sujeto, mientras que valiente y nevadas son los dos adjetivos.'
+            }
+        ];
+
+        /**
+         * REFERENCIAS A ELEMENTOS DEL DOM
+         */
+        const gameHeader = document.getElementById('game-header');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+
+        const nameInput = document.getElementById('student-name-input');
+        const nameErrorMsg = document.getElementById('name-error-msg');
+        const startBtn = document.getElementById('start-btn');
+        const welcomeVoiceBtn = document.getElementById('welcome-voice-btn');
+
+        const headerStudentName = document.getElementById('header-student-name');
+        const scoreDisplay = document.getElementById('score-display');
+        const progressBar = document.getElementById('progress-bar');
+        const levelBadge = document.getElementById('level-badge');
+        const difficultyLabel = document.getElementById('difficulty-label');
+        
+        const timerBadge = document.getElementById('timer-badge');
+        const timerSecondsEl = document.getElementById('timer-seconds');
+        const timerBar = document.getElementById('timer-bar');
+        const repeatVoiceBtn = document.getElementById('repeat-voice-btn');
+        const muteToggleBtn = document.getElementById('mute-toggle-btn');
+
+        const exerciseIcon = document.getElementById('exercise-icon');
+        const exerciseTitle = document.getElementById('exercise-title');
+        const exerciseInstruction = document.getElementById('exercise-instruction');
+        const exerciseContent = document.getElementById('exercise-content');
+
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackEmoji = document.getElementById('feedback-emoji');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+
+        const verifyBtn = document.getElementById('verify-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const nextBtnText = document.getElementById('next-btn-text');
+        const restartBtn = document.getElementById('restart-btn');
+
+        /**
+         * EVENTOS PRINCIPALES
+         */
+        welcomeVoiceBtn.addEventListener('click', () => {
+            soundFX.init();
+            voiceNarrator.speak(
+                '¡Hola, hola! ¡Qué alegría verte! Soy Luna la Exploradora. Bienvenido a Aventura Gramatical. Escribe tu nombre y presiona Comenzar Aventura para resolver juntos cinco retos súper divertidos de sustantivos y adjetivos.'
+            );
+        });
+
+        startBtn.addEventListener('click', startGame);
+        nameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') startGame();
+        });
+        nameInput.addEventListener('input', () => {
+            if (!nameErrorMsg.classList.contains('hidden')) {
+                nameErrorMsg.classList.add('hidden');
+                nameInput.classList.remove('border-rose-500');
+            }
+        });
+
+        verifyBtn.addEventListener('click', evaluateCurrentExercise);
+        nextBtn.addEventListener('click', goToNextStep);
+        restartBtn.addEventListener('click', resetGame);
+        repeatVoiceBtn.addEventListener('click', () => voiceNarrator.repeat());
+        muteToggleBtn.addEventListener('click', () => {
+            const muted = soundFX.toggleMute();
+            muteToggleBtn.textContent = muted ? '🔇' : '🔊';
+        });
+
+        /**
+         * Valida el nombre del estudiante y arranca el primer ejercicio
+         */
+        function startGame() {
+            const rawName = nameInput.value.trim();
+            if (!rawName) {
+                nameErrorMsg.classList.remove('hidden');
+                nameInput.classList.add('animate-shake', 'border-rose-500');
+                setTimeout(() => nameInput.classList.remove('animate-shake'), 350);
+                voiceNarrator.speak('¡Por favor escribe tu nombre para iniciar la aventura!');
+                nameInput.focus();
+                return;
+            }
+
+            soundFX.init();
+
+            appState.studentName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+            appState.currentStep = 0;
+            appState.score = 0;
+
+            headerStudentName.textContent = appState.studentName;
+            updateScoreUI();
+
+            welcomeScreen.classList.add('hidden');
+            gameHeader.classList.remove('hidden');
+            quizScreen.classList.remove('hidden');
+
+            renderExercise();
+        }
+
+        /**
+         * Actualiza el marcador de estrellas y la barra de progreso superior
+         */
+        function updateScoreUI() {
+            scoreDisplay.textContent = appState.score;
+            const progressPercent = ((appState.currentStep + 1) / exercisesData.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+            levelBadge.textContent = `Reto ${appState.currentStep + 1} de ${exercisesData.length}`;
+            difficultyLabel.textContent = exercisesData[appState.currentStep].difficulty;
+        }
+
+        /**
+         * Inicia el cronómetro de 10 segundos por ejercicio
+         */
+        function startTimer() {
+            stopTimer();
+            appState.timeLeft = 10;
+            updateTimerUI();
+            soundFX.playTick();
+
+            appState.timerInterval = setInterval(() => {
+                if (appState.answeredCurrent) {
+                    stopTimer();
+                    return;
+                }
+
+                appState.timeLeft--;
+                updateTimerUI();
+
+                if (appState.timeLeft > 3) {
+                    soundFX.playTick();
+                } else if (appState.timeLeft > 0) {
+                    soundFX.playUrgentTick();
+                } else {
+                    stopTimer();
+                    handleTimeUp();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (appState.timerInterval) {
+                clearInterval(appState.timerInterval);
+                appState.timerInterval = null;
+            }
+        }
+
+        function updateTimerUI() {
+            timerSecondsEl.textContent = appState.timeLeft;
+            const percent = (appState.timeLeft / 10) * 100;
+            timerBar.style.width = `${percent}%`;
+
+            timerBadge.classList.remove('bg-emerald-500', 'bg-amber-500', 'bg-rose-600', 'animate-pulse-fast');
+            timerBar.classList.remove('bg-emerald-400', 'bg-amber-400', 'bg-rose-500');
+
+            if (appState.timeLeft > 6) {
+                timerBadge.classList.add('bg-emerald-500');
+                timerBar.classList.add('bg-emerald-400');
+            } else if (appState.timeLeft > 3) {
+                timerBadge.classList.add('bg-amber-500');
+                timerBar.classList.add('bg-amber-400');
+            } else {
+                timerBadge.classList.add('bg-rose-600', 'animate-pulse-fast');
+                timerBar.classList.add('bg-rose-500');
+            }
+        }
+
+        function handleTimeUp() {
+            if (appState.answeredCurrent) return;
+            appState.answeredCurrent = true;
+            soundFX.playTimeUp();
+
+            const ex = exercisesData[appState.currentStep];
+            disableCurrentInputs();
+            verifyBtn.classList.add('hidden');
+
+            const titleMsg = `⏰ ¡Se acabó el tiempo, ${appState.studentName}!`;
+            const bodyMsg = `Los 10 segundos terminaron. ${ex.explanationWrong}`;
+
+            showFeedback(false, titleMsg, bodyMsg);
+            voiceNarrator.speak(`¡Se acabó el tiempo, ${appState.studentName}! ${ex.explanationWrong}`);
+            prepareNextButton();
+        }
+
+        /**
+         * Renderiza el ejercicio actual según su tipo y activa la lectura por voz
+         */
+        function renderExercise() {
+            const ex = exercisesData[appState.currentStep];
+            appState.answeredCurrent = false;
+            appState.ex2Assignments = {};
+            appState.ex4Selections = { part1: null, part2: null };
+            appState.ex5Selections = { nucleus: null, type: null, adjectives: [] };
+
+            updateScoreUI();
+
+            feedbackBox.classList.add('hidden');
+            verifyBtn.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+
+            const instructionHTML = ex.getInstruction(appState.studentName);
+            exerciseIcon.textContent = ex.icon;
+            exerciseTitle.textContent = ex.title;
+            exerciseInstruction.innerHTML = instructionHTML;
+            exerciseContent.innerHTML = '';
+
+            // Narrar en voz alta la consigna del reto
+            voiceNarrator.speak(`${ex.title}. ${instructionHTML}`);
+
+            if (ex.type === 'single-choice') {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3.5 pop-in';
+
+                ex.options.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn w-full bg-white hover:bg-indigo-50 border-3 border-indigo-950 text-gray-800 text-xl sm:text-2xl py-4 px-5 rounded-2xl btn-3d cursor-pointer text-center transition-colors';
+                    btn.textContent = opt.text;
+                    btn.addEventListener('click', () => handleSingleChoiceClick(btn, opt.isCorrect, ex));
+                    grid.appendChild(btn);
+                });
+
+                exerciseContent.appendChild(grid);
+            } else if (ex.type === 'classification') {
+                const container = document.createElement('div');
+                container.className = 'space-y-3 pop-in';
+
+                ex.words.forEach((wordObj, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex flex-col sm:flex-row items-center justify-between gap-3 bg-purple-100/90 border-3 border-indigo-950 p-3.5 rounded-2xl';
+                    row.innerHTML = `
+                        <span class="font-playful text-2xl text-indigo-950">${wordObj.text}</span>
+                        <div class="flex gap-2 w-full sm:w-auto">
+                            <button type="button" data-idx="${idx}" data-cat="sustantivo" class="class-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-lg border-2 border-indigo-950 bg-white text-indigo-700 hover:bg-indigo-100 cursor-pointer transition-all">
+                                Sustantivo
+                            </button>
+                            <button type="button" data-idx="${idx}" data-cat="adjetivo" class="class-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-lg border-2 border-indigo-950 bg-white text-pink-700 hover:bg-pink-100 cursor-pointer transition-all">
+                                Adjetivo
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                });
+
+                exerciseContent.appendChild(container);
+
+                container.querySelectorAll('.class-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        if (appState.answeredCurrent) return;
+                        const idx = btn.dataset.idx;
+                        const cat = btn.dataset.cat;
+                        appState.ex2Assignments[idx] = cat;
+
+                        const siblings = container.querySelectorAll(`.class-btn[data-idx="${idx}"]`);
+                        siblings.forEach((s) => {
+                            s.classList.remove('bg-indigo-600', 'text-white', 'bg-pink-600');
+                            if (s.dataset.cat === 'sustantivo') {
+                                s.classList.add('bg-white', 'text-indigo-700');
+                            } else {
+                                s.classList.add('bg-white', 'text-pink-700');
+                            }
+                        });
+
+                        btn.classList.remove('bg-white', 'text-indigo-700', 'text-pink-700');
+                        if (cat === 'sustantivo') {
+                            btn.classList.add('bg-indigo-600', 'text-white');
+                        } else {
+                            btn.classList.add('bg-pink-600', 'text-white');
+                        }
+
+                        if (Object.keys(appState.ex2Assignments).length === ex.words.length) {
+                            verifyBtn.classList.remove('hidden');
+                        }
+                    });
+                });
+            } else if (ex.type === 'sentence-choice') {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'space-y-4 pop-in';
+
+                const sentenceBox = document.createElement('div');
+                sentenceBox.className = 'bg-amber-100 border-3 border-indigo-950 p-4 sm:p-5 rounded-2xl text-center text-lg sm:text-xl text-gray-900 font-bold leading-relaxed shadow-inner';
+                sentenceBox.innerHTML = ex.sentenceHTML;
+
+                const qLabel = document.createElement('p');
+                qLabel.className = 'font-bold text-indigo-950 text-lg sm:text-xl';
+                qLabel.textContent = ex.question;
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+
+                ex.options.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn w-full bg-white hover:bg-indigo-50 border-3 border-indigo-950 text-gray-800 text-lg sm:text-xl py-3.5 px-4 rounded-2xl btn-3d cursor-pointer transition-colors';
+                    btn.textContent = opt.text;
+                    btn.addEventListener('click', () => handleSingleChoiceClick(btn, opt.isCorrect, ex));
+                    grid.appendChild(btn);
+                });
+
+                wrapper.appendChild(sentenceBox);
+                wrapper.appendChild(qLabel);
+                wrapper.appendChild(grid);
+                exerciseContent.appendChild(wrapper);
+            } else if (ex.type === 'concordance') {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'space-y-4 pop-in';
+
+                ['part1', 'part2'].forEach((partKey, index) => {
+                    const part = ex[partKey];
+                    const card = document.createElement('div');
+                    card.className = 'bg-indigo-100/80 border-3 border-indigo-950 p-4 rounded-2xl';
+                    card.innerHTML = `
+                        <p class="text-base sm:text-lg text-gray-900 font-bold mb-3">
+                            <span class="text-indigo-700">${index + 1}.</span>
+                            ${part.prefix}
+                            <span id="blank-${partKey}" class="inline-block min-w-[110px] text-center font-extrabold text-pink-600 border-b-3 border-dashed border-pink-500 px-2">______</span>
+                            ${part.suffix}
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            ${part.options.map((opt) => `
+                                <button type="button" data-part="${partKey}" data-val="${opt}" class="conc-btn px-4 py-2 rounded-xl text-lg bg-white border-2 border-indigo-950 text-indigo-900 hover:bg-indigo-200 cursor-pointer transition-all">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    `;
+                    wrapper.appendChild(card);
+                });
+
+                exerciseContent.appendChild(wrapper);
+
+                wrapper.querySelectorAll('.conc-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        if (appState.answeredCurrent) return;
+                        const partKey = btn.dataset.part;
+                        const val = btn.dataset.val;
+                        appState.ex4Selections[partKey] = val;
+
+                        document.getElementById(`blank-${partKey}`).textContent = val;
+
+                        wrapper.querySelectorAll(`.conc-btn[data-part="${partKey}"]`).forEach((b) => {
+                            b.classList.remove('bg-pink-600', 'text-white');
+                            b.classList.add('bg-white', 'text-indigo-900');
+                        });
+                        btn.classList.remove('bg-white', 'text-indigo-900');
+                        btn.classList.add('bg-pink-600', 'text-white');
+
+                        if (appState.ex4Selections.part1 && appState.ex4Selections.part2) {
+                            verifyBtn.classList.remove('hidden');
+                        }
+                    });
+                });
+            } else if (ex.type === 'integral-analysis') {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'space-y-4 pop-in';
+
+                const sentenceBox = document.createElement('div');
+                sentenceBox.className = 'bg-gradient-to-r from-indigo-100 to-pink-100 border-3 border-indigo-950 p-4 rounded-2xl text-center text-lg sm:text-xl text-gray-900 font-bold shadow-inner';
+                sentenceBox.innerHTML = ex.sentenceHTML;
+                wrapper.appendChild(sentenceBox);
+
+                const s1 = document.createElement('div');
+                s1.className = 'bg-white border-3 border-indigo-950 p-3.5 rounded-2xl';
+                s1.innerHTML = `
+                    <p class="font-bold text-gray-900 mb-2">${ex.step1Question}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${ex.step1Options.map((opt) => `
+                            <button type="button" data-step="1" data-val="${opt}" class="int-btn px-4 py-1.5 rounded-xl text-lg border-2 border-indigo-950 bg-indigo-50 text-indigo-950 hover:bg-indigo-200 cursor-pointer">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                wrapper.appendChild(s1);
+
+                const s2 = document.createElement('div');
+                s2.className = 'bg-white border-3 border-indigo-950 p-3.5 rounded-2xl';
+                s2.innerHTML = `
+                    <p class="font-bold text-gray-900 mb-2">${ex.step2Question}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${ex.step2Options.map((opt) => `
+                            <button type="button" data-step="2" data-val="${opt}" class="int-btn px-4 py-1.5 rounded-xl text-lg border-2 border-indigo-950 bg-purple-50 text-purple-950 hover:bg-purple-200 cursor-pointer">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                wrapper.appendChild(s2);
+
+                const s3 = document.createElement('div');
+                s3.className = 'bg-white border-3 border-indigo-950 p-3.5 rounded-2xl';
+                s3.innerHTML = `
+                    <p class="font-bold text-gray-900 mb-2">${ex.step3Question}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${ex.step3Options.map((opt) => `
+                            <button type="button" data-step="3" data-val="${opt}" class="int-btn px-4 py-1.5 rounded-xl text-lg border-2 border-indigo-950 bg-pink-50 text-pink-950 hover:bg-pink-200 cursor-pointer">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                wrapper.appendChild(s3);
+
+                exerciseContent.appendChild(wrapper);
+
+                wrapper.querySelectorAll('.int-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        if (appState.answeredCurrent) return;
+                        const step = btn.dataset.step;
+                        const val = btn.dataset.val;
+
+                        if (step === '1') {
+                            appState.ex5Selections.nucleus = val;
+                            wrapper.querySelectorAll('.int-btn[data-step="1"]').forEach((b) => {
+                                b.classList.remove('bg-indigo-600', 'text-white');
+                                b.classList.add('bg-indigo-50', 'text-indigo-950');
+                            });
+                            btn.classList.remove('bg-indigo-50', 'text-indigo-950');
+                            btn.classList.add('bg-indigo-600', 'text-white');
+                        } else if (step === '2') {
+                            appState.ex5Selections.type = val;
+                            wrapper.querySelectorAll('.int-btn[data-step="2"]').forEach((b) => {
+                                b.classList.remove('bg-purple-600', 'text-white');
+                                b.classList.add('bg-purple-50', 'text-purple-950');
+                            });
+                            btn.classList.remove('bg-purple-50', 'text-purple-950');
+                            btn.classList.add('bg-purple-600', 'text-white');
+                        } else if (step === '3') {
+                            const list = appState.ex5Selections.adjectives;
+                            const existingIdx = list.indexOf(val);
+                            if (existingIdx > -1) {
+                                list.splice(existingIdx, 1);
+                                btn.classList.remove('bg-pink-600', 'text-white');
+                                btn.classList.add('bg-pink-50', 'text-pink-950');
+                            } else if (list.length < 2) {
+                                list.push(val);
+                                btn.classList.remove('bg-pink-50', 'text-pink-950');
+                                btn.classList.add('bg-pink-600', 'text-white');
+                            }
+                        }
+
+                        if (
+                            appState.ex5Selections.nucleus &&
+                            appState.ex5Selections.type &&
+                            appState.ex5Selections.adjectives.length === 2
+                        ) {
+                            verifyBtn.classList.remove('hidden');
+                        } else {
+                            verifyBtn.classList.add('hidden');
+                        }
+                    });
+                });
+            }
+
+            startTimer();
+        }
+
+        function handleSingleChoiceClick(selectedBtn, isCorrect, ex) {
+            if (appState.answeredCurrent) return;
+            appState.answeredCurrent = true;
+            stopTimer();
+            disableCurrentInputs();
+
+            if (isCorrect) {
+                selectedBtn.classList.remove('bg-white');
+                selectedBtn.classList.add('bg-emerald-500', 'text-white');
+                appState.score++;
+                updateScoreUI();
+                soundFX.playCorrect();
+                const title = `¡Excelente, ${appState.studentName}!`;
+                showFeedback(true, title, ex.explanationCorrect);
+                voiceNarrator.speak(`${title} ${ex.explanationCorrect}`);
+            } else {
+                selectedBtn.classList.remove('bg-white');
+                selectedBtn.classList.add('bg-rose-500', 'text-white');
+                soundFX.playWrong();
+                const title = `¡Casi lo logras, ${appState.studentName}!`;
+                showFeedback(false, title, ex.explanationWrong);
+                voiceNarrator.speak(`${title} ${ex.explanationWrong}`);
+            }
+
+            prepareNextButton();
+        }
+
+        function evaluateCurrentExercise() {
+            if (appState.answeredCurrent) return;
+            appState.answeredCurrent = true;
+            stopTimer();
+            disableCurrentInputs();
+            verifyBtn.classList.add('hidden');
+
+            const ex = exercisesData[appState.currentStep];
+            let isCorrect = false;
+
+            if (ex.type === 'classification') {
+                isCorrect = ex.words.every((w, idx) => appState.ex2Assignments[idx] === w.category);
+            } else if (ex.type === 'concordance') {
+                isCorrect =
+                    appState.ex4Selections.part1 === ex.part1.correct &&
+                    appState.ex4Selections.part2 === ex.part2.correct;
+            } else if (ex.type === 'integral-analysis') {
+                const adjSelected = appState.ex5Selections.adjectives;
+                const hasAllAdjs =
+                    adjSelected.length === 2 &&
+                    ex.step3Correct.every((correctAdj) => adjSelected.includes(correctAdj));
+
+                isCorrect =
+                    appState.ex5Selections.nucleus === ex.step1Correct &&
+                    appState.ex5Selections.type === ex.step2Correct &&
+                    hasAllAdjs;
+            }
+
+            if (isCorrect) {
+                appState.score++;
+                updateScoreUI();
+                soundFX.playCorrect();
+                const title = `¡Fantástico, ${appState.studentName}!`;
+                showFeedback(true, title, ex.explanationCorrect);
+                voiceNarrator.speak(`${title} ${ex.explanationCorrect}`);
+            } else {
+                soundFX.playWrong();
+                const title = `¡Buen intento, ${appState.studentName}!`;
+                showFeedback(false, title, ex.explanationWrong);
+                voiceNarrator.speak(`${title} ${ex.explanationWrong}`);
+            }
+
+            prepareNextButton();
+        }
+
+        function disableCurrentInputs() {
+            exerciseContent.querySelectorAll('button').forEach((btn) => {
+                btn.disabled = true;
+                btn.classList.add('opacity-85', 'cursor-not-allowed');
+            });
+        }
+
+        function showFeedback(isSuccess, title, message) {
+            feedbackBox.classList.remove(
+                'hidden',
+                'bg-emerald-100',
+                'text-emerald-950',
+                'bg-rose-100',
+                'text-rose-950'
+            );
+
+            if (isSuccess) {
+                feedbackBox.classList.add('bg-emerald-100', 'text-emerald-950');
+                feedbackEmoji.textContent = '🎉';
+            } else {
+                feedbackBox.classList.add('bg-rose-100', 'text-rose-950');
+                feedbackEmoji.textContent = '💡';
+            }
+
+            feedbackTitle.textContent = title;
+            feedbackText.innerHTML = message;
+        }
+
+        function prepareNextButton() {
+            nextBtn.classList.remove('hidden');
+            if (appState.currentStep < exercisesData.length - 1) {
+                nextBtnText.textContent = 'Siguiente Reto';
+            } else {
+                nextBtnText.textContent = 'Ver Mis Resultados';
+            }
+        }
+
+        function goToNextStep() {
+            if (appState.currentStep < exercisesData.length - 1) {
+                appState.currentStep++;
+                renderExercise();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            stopTimer();
+            gameHeader.classList.add('hidden');
+            quizScreen.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+
+            document.getElementById('final-student-name').textContent = appState.studentName;
+            document.getElementById('final-score-number').textContent = appState.score;
+
+            const starsContainer = document.getElementById('final-stars-container');
+            starsContainer.innerHTML = '';
+            for (let i = 1; i <= exercisesData.length; i++) {
+                const starSpan = document.createElement('span');
+                starSpan.textContent = i <= appState.score ? '⭐' : '☆';
+                if (i > appState.score) {
+                    starSpan.className = 'text-amber-300';
+                }
+                starsContainer.appendChild(starSpan);
+            }
+
+            const motivationBox = document.getElementById('final-motivation-box');
+            let spokenFinal = '';
+
+            if (appState.score === 5) {
+                motivationBox.innerHTML = `¡Puntaje perfecto, <strong>${appState.studentName}</strong>! Dominas los sustantivos y adjetivos con rapidez y precisión. ¡Eres un/a crack de Comunicación!`;
+                spokenFinal = `¡Felicidades, ${appState.studentName}! Obtuviste cinco de cinco estrellas. ¡Puntaje perfecto! Eres un crack de Comunicación.`;
+            } else if (appState.score >= 3) {
+                motivationBox.innerHTML = `¡Muy bien hecho, <strong>${appState.studentName}</strong>! Obtuviste ${appState.score} de 5 estrellas. Tienes un gran dominio del tema.`;
+                spokenFinal = `¡Muy bien hecho, ${appState.studentName}! Obtuviste ${appState.score} de cinco estrellas. ¡Sigue así!`;
+            } else {
+                motivationBox.innerHTML = `¡Buen esfuerzo, <strong>${appState.studentName}</strong>! Practicar con el cronómetro de 10 segundos es todo un reto. ¡Inténtalo de nuevo y verás cómo mejoras!`;
+                spokenFinal = `¡Buen esfuerzo, ${appState.studentName}! Obtuviste ${appState.score} de cinco estrellas. Presiona Jugar de Nuevo para seguir practicando.`;
+            }
+
+            soundFX.playVictory();
+            setTimeout(() => voiceNarrator.speak(spokenFinal), 750);
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 120,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        function resetGame() {
+            stopTimer();
+            voiceNarrator.stop();
+            appState.currentStep = 0;
+            appState.score = 0;
+            appState.answeredCurrent = false;
+
+            resultsScreen.classList.add('hidden');
+            gameHeader.classList.add('hidden');
+            welcomeScreen.classList.remove('hidden');
+            nameInput.focus();
+        }
+    </script>
+</body>
+</html>
